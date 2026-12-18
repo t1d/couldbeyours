@@ -12,9 +12,9 @@ export type LegalPage = {
   sections: { heading: string; body: (string | string[])[] }[]
 }
 
-// TODO: Svenja's surname, legal form and, if registered, the UID number.
-const owner = "Svenja Muster"
-const postalAddress = [site.name, owner, address.street, address.city, "Schweiz"]
+// TODO: legal form and, if registered, the UID number.
+const owner = "Svenja Storchenegger"
+const postalAddress = [site.name, owner, address.city, "Schweiz"]
 
 // TODO: have both legal texts reviewed before launch. They are careful placeholders for a small
 // Swiss business without cookies or tracking, not legal advice.
@@ -40,7 +40,7 @@ export const impressum: LegalPage = {
       heading: "Haftungsausschluss",
       body: [
         "Ich stelle die Inhalte dieser Website mit Sorgfalt zusammen, übernehme aber keine Gewähr für ihre Richtigkeit, Vollständigkeit und Aktualität. Preise sind Richtwerte; verbindlich ist, was wir gemeinsam vereinbaren.",
-        "Diese Website verweist auf Angebote Dritter (zum Beispiel Instagram oder Google Maps). Für deren Inhalte sind ausschliesslich die jeweiligen Betreiber verantwortlich.",
+        "Diese Website verweist auf Angebote Dritter (zum Beispiel Instagram oder WhatsApp). Für deren Inhalte sind ausschliesslich die jeweiligen Betreiber verantwortlich.",
       ],
     },
     {
@@ -91,7 +91,7 @@ export const privacy: LegalPage = {
     {
       heading: "Links zu anderen Websites",
       body: [
-        "Die Links zu Instagram, WhatsApp und Google Maps sind einfache Verweise. Erst wenn du darauf klickst, wird eine Verbindung zum jeweiligen Anbieter aufgebaut; ab dann gilt dessen Datenschutzerklärung.",
+        "Die Links zu Instagram und WhatsApp sind einfache Verweise. Erst wenn du darauf klickst, wird eine Verbindung zum jeweiligen Anbieter aufgebaut; ab dann gilt dessen Datenschutzerklärung.",
       ],
     },
     {

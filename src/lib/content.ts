@@ -18,8 +18,7 @@ import impression06 from "@/assets/images/impression-06.jpg"
 
 export const site = {
   name: "could be yours",
-  // TODO: add the town once it is final, e.g. "could be yours – Atelier in Zürich".
-  title: "could be yours – Atelier",
+  title: "could be yours – Atelier in Tägerwilen",
   // Shown by search engines, up to ~150 characters; same wording as the hero.
   description:
     "could be yours – Atelier für handgefertigte Unikate, Schnitt & Design, Accessoires, individuelle Änderungen und Reparaturen.",
@@ -246,8 +245,8 @@ const whatsappDisplay = whatsappNumber.replace(
   /^(\d{2})(\d{2})(\d{3})(\d{2})(\d{2})$/,
   "+$1 $2 $3 $4 $5",
 )
-// TODO: real address; this one is a placeholder.
-export const address = { street: "Musterstrasse 1", city: "8000 Musterort" }
+// Only the town is published on purpose; the exact address is shared when an appointment is made.
+export const address = { city: "8274 Tägerwilen" }
 
 export const contact = {
   eyebrow: "Kontakt",
@@ -277,8 +276,7 @@ export const contact = {
     title: "Atelier",
     name: site.name,
     ...address,
-    mapLabel: "Auf der Karte zeigen",
-    mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address.street}, ${address.city}`)}`,
+    note: "Die genaue Adresse bekommst du, sobald wir einen Termin abgemacht haben.",
   },
   // TODO: add fixed opening hours here, if there ever are any, e.g. "Di–Fr, 9–12 Uhr".
   appointments: {
@@ -293,8 +291,7 @@ export const contact = {
 }
 
 export const footer = {
-  // TODO: add the town once it is final, as in site.title.
-  tagline: `Atelier · ${appointments}`,
+  tagline: `Atelier in Tägerwilen · ${appointments}`,
   links: [
     { label: "Impressum", href: "/impressum/" },
     { label: "Datenschutz", href: "/datenschutz/" },
