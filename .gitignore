@@ -27,3 +27,6 @@ npm-debug.log*
 
 # taste-skill working files (screenshots, check state)
 .taste-skill/
+
+# layout-spec skill: screenshots and report of npm run layout:check
+.layout-check/

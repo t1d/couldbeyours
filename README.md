@@ -49,6 +49,7 @@ IntelliSense, ESLint, Prettier). Files are formatted on save with the same rules
 | `npm run format`        | Format all files with Prettier                                      |
 | `npm run format:check`  | Fail if any file is not formatted                                   |
 | `npm run check`         | Everything CI runs: typecheck, lint, format check, build            |
+| `npm run layout:check`  | After a build: screenshots and layout checks, see Layout spec below |
 | `npm run deploy`        | Manual deploy from your machine. Emergency use only, see below.     |
 
 Run `npm run check` before pushing; if it passes locally, CI will pass.
@@ -75,6 +76,7 @@ src/
 public/                 files served as-is (favicons, Open Graph image)
 wrangler.jsonc          Cloudflare deployment config
 .github/                CI workflow and the daily rebuild
+.claude/skills/         the layout spec, as a skill for Claude Code (layout-spec)
 ```
 
 The site ships little JavaScript, and every part of it is an enhancement: the page reads and works
@@ -116,6 +118,22 @@ generated files don't follow our Prettier style.
   wordmark, as on the flyer), self-hosted via Fontsource packages and set in `@theme` in
   `global.css`. Swapping one means installing another `@fontsource*/*` package and updating the
   import, the `--font-*` token and the preload in `layouts/main.astro`.
+
+## Layout spec
+
+How the site is laid out — page grid, breakpoints, spacing, type sizes, line length, images, tap
+targets and the order of the home page — is written down in `.claude/skills/layout-spec/`:
+`SKILL.md` holds the numbered rules (L1–L18), `references/` the values and their background
+(Material 3, GOV.UK, Utopia, NN/g, Tilda). Claude Code loads it by itself when a change touches the
+layout; for people it is the design spec. Where the site still breaks a rule is listed in
+`references/open-issues.md`.
+
+`npm run build && npm run layout:check` opens `/`, `/impressum/` and `/datenschutz/` at 360, 390,
+768, 1024, 1280 and 1600 px, saves screenshots to `.layout-check/` and checks the rules that can be
+measured (sideways scrolling, line length, heading sizes, neighbouring backgrounds, images, the
+first screen, tap targets). It uses Playwright's Chromium (`npx playwright install chromium`, once)
+or an installed Google Chrome. It is a review tool, not part of `npm run check`: as long as there
+are open issues, it reports them and exits with an error.
 
 ## Instagram
 
