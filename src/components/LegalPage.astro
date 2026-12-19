@@ -10,13 +10,15 @@ const { page } = Astro.props
 ---
 
 <Layout title={page.title} description={page.description}>
-  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
-    <h1 class="text-5xl leading-tight sm:text-6xl">{page.title}</h1>
+  <!-- On the page's left line like the header; text at the 1rem measure (L1, L10). The title uses
+       the heading size, so long German words fit a 320px screen, and may hyphenate (L9). -->
+  <article class="wrap py-16 md:py-24">
+    <h1 class="text-heading leading-tight break-words hyphens-auto">{page.title}</h1>
 
     {page.sections.map((section) => (
       <section class="mt-12">
         <h2 class="text-2xl sm:text-3xl">{section.heading}</h2>
-        <div class="mt-4 max-w-prose space-y-4 leading-relaxed">
+        <div class="mt-4 max-w-md space-y-4 leading-relaxed">
           {section.body.map((block) =>
             Array.isArray(block) ? (
               <p>

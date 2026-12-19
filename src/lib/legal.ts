@@ -1,7 +1,7 @@
 // The texts of the legal pages (Impressum, Datenschutz). They live apart from the rest of the copy
 // because they are long and change for different reasons.
 
-import { address, email, site } from "@/lib/content"
+import { address, email, owner, site } from "@/lib/content"
 
 // A block in `body` is either a paragraph (string) or a group of lines that belong together, such
 // as an address (string[]).
@@ -13,7 +13,6 @@ export type LegalPage = {
 }
 
 // TODO: legal form and, if registered, the UID number.
-const owner = "Svenja Storchenegger"
 const postalAddress = [site.name, owner, address.city, "Schweiz"]
 
 // TODO: have both legal texts reviewed before launch. They are careful placeholders for a small

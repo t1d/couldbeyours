@@ -29,14 +29,15 @@ are the article's own guideline numbers.
 - 3.1 The most important content above the fold, ranked; and a layout that invites scrolling —
   no false floor where a full-height hero looks like the whole page. Let the next band peek in.
 - 3.2 Specific examples, not categories: real pieces in the photo wall, real prices in Angebot.
-  Show the work early (the recommended order below).
+  Show the work early (the order below).
 
 **4. Prompt actions and navigations.**
 
 - 4.1 Labels with scent: "Termin vereinbaren", "Angebot ansehen" — never "Mehr erfahren".
 - 4.2 One top task, visually first: booking an appointment (L14). "If everything is emphasised,
   nothing stands out."
-- 4.3 Navigation easy to find: four header links from `md`, the menu button below.
+- 4.3 Navigation easy to find: four header links from `lg`, the menu button below; the button
+  from `md`.
 
 **5. Keep homepages simple.**
 
@@ -55,25 +56,24 @@ when the shop comes.
 
 ## Tilda: ten principles, applied
 
-| Principle             | Tilda's rule                                                                          | For this site                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Proximity             | Close things look connected; inner ≤ outer spacing                                    | A heading sits closer to its text than to the block above; gaps inside a band < its padding (L4, L5).          |
-| Fitts's law           | Bigger and closer targets are easier to hit                                           | 44px targets, `.tap`, whole contact rows as links, button with text and arrow (L17).                           |
-| Emphasis              | Every screen needs one standout element                                               | One filled button per screen, one italic word per heading (L14).                                               |
-| White space           | Room around objects focuses attention                                                 | Generous band padding (L4) — calm, not empty: no blank quarter in the first screen (L13).                      |
-| Colour palette        | One main colour, one accent, used consistently                                        | The flyer's: paper and ink, sage as accent. Sage `#8e9b8d` for lines only, never text.                         |
-| Basic layout elements | Dot (accent), line (guide), rectangle (block)                                         | Dots: button, hearts — rationed (L18). Lines: seams, rules, the grain line. Rectangles: bands, cards, photos.  |
-| Consistency           | Reuse the rules; 56/54/52px headings = no system                                      | Type roles (L8), one container, one gutter, fixed distances (L1–L5). Breaks only as listed exceptions.         |
-| Modularity            | Align rectangles to a grid                                                            | 12 columns from `lg`, left edges at columns 1, 6, 7 or 8 (L3).                                                 |
-| Anchor objects        | Key objects in a module's corners or visual centre                                    | Hero text in its column's bottom-left corner (fine, but it leaves the top left empty, L13); statement centred. |
-| Z- and F-pattern      | Z for few elements and a call to action; F for text; mirror sections against monotony | Hero reads as a Z (wordmark → photo → text → button); Angebot and Kontakt as an F; splits alternate sides.     |
+| Principle             | Tilda's rule                                                                          | For this site                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Proximity             | Close things look connected; inner ≤ outer spacing                                    | A heading sits closer to its text than to the block above; gaps inside a band < its padding (L4, L5).         |
+| Fitts's law           | Bigger and closer targets are easier to hit                                           | 44px targets, `.tap`, whole contact rows as links, button with text and arrow (L17).                          |
+| Emphasis              | Every screen needs one standout element                                               | One filled button per screen, one italic word per heading (L14).                                              |
+| White space           | Room around objects focuses attention                                                 | Generous band padding (L4) — calm, not empty: no blank quarter in the first screen (L13).                     |
+| Colour palette        | One main colour, one accent, used consistently                                        | The flyer's: paper and ink, sage as accent. Sage `#8e9b8d` for lines only, never text.                        |
+| Basic layout elements | Dot (accent), line (guide), rectangle (block)                                         | Dots: button, hearts — rationed (L18). Lines: seams, rules, the grain line. Rectangles: bands, cards, photos. |
+| Consistency           | Reuse the rules; 56/54/52px headings = no system                                      | Type roles (L8), one container, one gutter, fixed distances (L1–L5). Breaks only as listed exceptions.        |
+| Modularity            | Align rectangles to a grid                                                            | 12 columns from `lg`, left edges at columns 1, 6, 7 or 8 (L3).                                                |
+| Anchor objects        | Key objects in a module's corners or visual centre                                    | Hero text in the visual centre of its 7 columns, the photo beside it; statement centred.                      |
+| Z- and F-pattern      | Z for few elements and a call to action; F for text; mirror sections against monotony | Hero reads as a Z (wordmark → photo → text → button); Angebot and Kontakt as an F; splits alternate sides.    |
 
 ## Order of the home page
 
-Current: Intro · Hero · Haltung · Über mich · Angebot · Sprüche · Impressionen · Kontakt · footer.
-
-Her work appears about four screens down at 1280 and seven on a phone, and Sprüche and
-Impressionen share a tint. Recommended (not applied yet):
+Built since 19 December 2026 (it was Hero · Haltung · Über mich · Angebot · Sprüche ·
+Impressionen · Kontakt: her work appeared four screens down at 1280 and seven on a phone, and
+the two tint bands touched):
 
 1. **Hero** (paper): who, what, where, the button, a photo of her work.
 2. **Impressionen** (tint): the work, early (NN/g 3.2).
@@ -84,7 +84,7 @@ Impressionen share a tint. Recommended (not applied yet):
 7. **Kontakt** (paper): ways to reach her and the appointments card.
 8. **Footer** (dark): the sign-off.
 
-The smallest step without reordering: give Sprüche `tone="sage"` (L6).
+The intro plays before the hero. The header links follow the same order.
 
 ## First screen checklist (L13)
 
@@ -98,7 +98,7 @@ At 390 × 844 and 1280 × 800, after the intro:
 - [ ] the main button, entirely visible
 - [ ] a real photo of her work (once the placeholders are replaced)
 - [ ] the start of the next band peeks in at the bottom (no false floor, NN/g 3.1)
-- [ ] no empty quarter of the screen (at 1280 the hero text sits at the bottom of its column today)
+- [ ] no empty quarter of the screen
 
 ## When usability and character pull apart
 

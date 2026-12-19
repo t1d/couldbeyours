@@ -16,9 +16,10 @@ A full-width background with the page container inside. Every section of the hom
 </Section>
 ```
 
-- Tones alternate (L6). Current order: Hero paper · Haltung paper (tight) · Über mich sage ·
-  Angebot paper · Sprüche tint · Impressionen tint · Kontakt paper · footer dark.
+- Tones alternate (L6). Current order: Hero paper · Impressionen tint · Haltung paper (tight) ·
+  Über mich sage · Angebot paper · Sprüche tint · Kontakt paper · footer dark.
 - The hero and the gallery build their band by hand today (open issue); new sections don't.
+- A section that ends in a decision (the offer, the contact) ends with the main button (L14).
 
 ### Heading block (Stack)
 
@@ -75,14 +76,15 @@ sideways (L1).
 ### Masthead wordmark (Frame with container units)
 
 `.name { container-type: inline-size }` and `font-size: …cqi` on the wordmark, so it is as wide as
-its column. Used in the hero (h1) and the footer sign-off.
+its column. Used in the hero (h1, under a typewriter `.label` line "Svenja Storchenegger ·
+Tägerwilen") and the footer sign-off.
 
 ## Proposed (not built — from the layout review, see open-issues.md)
 
 ### Masthead hero, like a woven garment label
 
 - The wordmark runs across the full container width (≈ 100px at 1280) as the h1.
-- Under it a typewriter line: `svenja · schneiderin · tägerwilen`.
+- Above or under it the typewriter line (built, above the h1 today).
 - Below: lead, button and facts in 5 columns, the photo in 7.
 - The header wordmark shows only after the masthead has scrolled away (`animation-timeline:
 view()`, visible without support). The intro's logo could land in the masthead.

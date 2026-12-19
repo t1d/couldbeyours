@@ -41,7 +41,7 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
 
 | Token                | Value                                                    | Where                        |
 | -------------------- | -------------------------------------------------------- | ---------------------------- |
-| Page width           | 72rem content                                            | `--page-max`, `.wrap`        |
+| Page width           | 72rem incl. page margin, so content ≤ 68rem              | `--page-max`, `.wrap`        |
 | Page margin          | 1.25rem; 2rem from `sm`                                  | `--page-pad`                 |
 | Size classes         | compact < 40rem · medium 40–64rem · expanded ≥ 64rem     | Tailwind `sm`, `lg`          |
 | Column gutter        | 4rem (`gap-x-16`), 12 columns from `lg`                  | split sections               |
@@ -60,7 +60,7 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
   the page margin or width (`px-5`, `-mx-5`, `max-w-3xl` as a page container): use
   `var(--page-pad)` and `var(--page-max)`. Nothing may make the page scroll sideways.
 - **L2 MUST** Layout changes at `sm` (40rem) and `lg` (64rem) only. `md` is for the header alone
-  (links, menu button, button). Smaller adjustments (a font size, a gap) may use `sm` or `lg` too.
+  (the button joins the menu button). Smaller adjustments (a font size, a gap) may use `sm` or `lg` too.
 - **L3 MUST** From `lg`, side-by-side layouts use the 12-column grid with one gutter, 4rem:
   6/6, 5/7 or 7/5. A block's left edge starts at column 1, 6, 7 or 8 — no other positions. Below
   `lg` everything is one column; from `sm` a picture and its text may sit side by side when the
@@ -83,7 +83,8 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
 
 - **L7 MUST** The h1 is the largest text on the page at every width (the footer's sign-off wordmark
   and decorative glyphs excepted). SHOULD: from `sm`, at least 1.25 × the h2.
-- **L8 MUST** Sizes come from the type roles in [tokens.md](references/tokens.md): h2 2 → 3rem, h3
+- **L8 MUST** Sizes come from the type roles in [tokens.md](references/tokens.md): h2 2 → 3rem
+  (`text-heading`), h3
   1.5 → 1.875rem, lead 1.5rem serif, body 1.125rem, intros and cards 1rem, small 0.875rem, label
   0.8125rem. A statement or quote is never larger than the h2 at the same width.
 - **L9 MUST** Every heading fits a 320px screen. German compounds ("Datenschutzerklärung") need a
@@ -108,7 +109,8 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
   next band peeks in at the bottom, so the hero doesn't look like the whole page (NN/g 3.1).
 - **L14 MUST** One wording for the main button everywhere (`cta.label` in `content.ts`). At most
   one filled `.btn` per screen besides the header's. A button follows the hero, the offer
-  (Angebot) and the contact section; the header shows it from `md`, the menu below `md`.
+  (Angebot) and the contact section; the header shows it from `md`, the links from `lg`, the menu
+  button below `lg`.
 - **L15 SHOULD** A fact appears at most twice on the page. The ways to reach Svenja live in Kontakt;
   the footer signs off (seam, wordmark, tagline, legal links).
 - **L16 MUST** An intro that covers the page is a splash screen (NN/g 5.4): at most 1.2s, clicks

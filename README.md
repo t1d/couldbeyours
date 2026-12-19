@@ -3,8 +3,8 @@
 Website for a tailoring atelier in Switzerland: a marketing/portfolio site now, a small shop later.
 German first.
 
-**Status:** Phase 1. The home page is a one-pager (hero, Haltung, Über mich, Angebot, Sprüche,
-Impressionen, Kontakt) with Impressum and Datenschutz as separate pages. Copy, contact details and images are still
+**Status:** Phase 1. The home page is a one-pager (hero, Impressionen, Haltung, Über mich, Angebot,
+Sprüche, Kontakt) with Impressum and Datenschutz as separate pages. Copy, contact details and images are still
 placeholders, see [Editing content](#editing-content).
 
 ## Stack

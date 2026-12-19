@@ -10,11 +10,13 @@ import { appointments, cta, nav } from "@/lib/content"
       <Wordmark class="text-xl" />
     </a>
 
-    <nav aria-label="Hauptnavigation" class="hidden md:ml-auto md:block">
-      <ul class="flex gap-6 text-sm tracking-wide lg:gap-8">
+    <!-- From lg: the links and the button. From md, where the links don't fit next to the button
+         yet, the button and the menu. Below md: the menu, which holds the button too. -->
+    <nav aria-label="Hauptnavigation" class="hidden lg:ml-auto lg:block">
+      <ul class="flex gap-8 text-sm tracking-wide">
         {nav.map((item) => (
           <li>
-            <a href={item.href} class="draw whitespace-nowrap hover:text-sage-deep">
+            <a href={item.href} class="draw tap whitespace-nowrap hover:text-sage-deep">
               {item.label}
             </a>
           </li>
@@ -22,7 +24,8 @@ import { appointments, cta, nav } from "@/lib/content"
       </ul>
     </nav>
 
-    <a href={cta.href} class="btn btn-sm hidden lg:inline-flex">
+    <!-- 44px high for a finger until lg, the small 40px button only from there (L17). -->
+    <a href={cta.href} class="btn btn-sm hidden max-lg:min-h-11 md:ml-auto md:inline-flex lg:ml-0">
       {cta.label}
     </a>
 
@@ -31,7 +34,7 @@ import { appointments, cta, nav } from "@/lib/content"
     <button
       type="button"
       popovertarget="mobile-menu"
-      class="-mr-2 inline-flex size-11 items-center justify-center md:hidden"
+      class="-mr-2 inline-flex size-11 items-center justify-center lg:hidden"
     >
       <Menu className="size-6" strokeWidth={1.5} aria-hidden="true" />
       <span class="sr-only">Menü öffnen</span>
@@ -41,7 +44,7 @@ import { appointments, cta, nav } from "@/lib/content"
   <div
     id="mobile-menu"
     popover
-    class="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground md:hidden"
+    class="m-0 h-dvh max-h-none w-full max-w-none border-0 bg-background p-0 text-foreground lg:hidden"
   >
     <div class="flex h-full flex-col">
       <div class="border-b border-border/70">

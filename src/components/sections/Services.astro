@@ -1,7 +1,8 @@
 ---
+import { ArrowRight } from "lucide-react"
 import Section from "@/components/Section.astro"
 import SectionHeading from "@/components/SectionHeading.astro"
-import { anchors, services } from "@/lib/content"
+import { anchors, cta, services } from "@/lib/content"
 
 const headingId = `${anchors.services}-titel`
 ---
@@ -35,4 +36,10 @@ const headingId = `${anchors.services}-titel`
       </li>
     ))}
   </ol>
+
+  <!-- The offer ends where people decide, so the main action follows it (L14). -->
+  <a href={cta.href} class="btn mt-12 max-sm:w-full">
+    {cta.label}
+    <ArrowRight strokeWidth={1.5} aria-hidden="true" />
+  </a>
 </Section>

@@ -13,6 +13,9 @@
   --font-sans: "Jost Variable", system-ui, sans-serif;
   /* The "could be yours" wordmark: a bold typewriter face, as on the flyer. */
   --font-logo: "Courier Prime", "Courier New", monospace;
+  /* Section headings, the statement and the legal pages' title (text-heading): 32px on a 360px
+     screen to 48px where the page stops growing (72rem), without steps. See the layout spec. */
+  --text-heading: clamp(2rem, 1.545rem + 2.02vw, 3rem);
   --color-paper: var(--paper);
   --color-paper-deep: var(--paper-deep);
   --color-ink: var(--ink);

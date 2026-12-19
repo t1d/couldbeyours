@@ -35,13 +35,17 @@ export const anchors = {
   contact: "kontakt",
 } as const
 
-// Header navigation. The links start with "/" so they also work from Impressum and Datenschutz.
+// Header navigation, in the order of the page. The links start with "/" so they also work from
+// Impressum and Datenschutz.
 export const nav = [
+  { label: "Impressionen", href: `/#${anchors.gallery}` },
   { label: "Über mich", href: `/#${anchors.about}` },
   { label: "Angebot", href: `/#${anchors.services}` },
-  { label: "Impressionen", href: `/#${anchors.gallery}` },
   { label: "Kontakt", href: `/#${anchors.contact}` },
 ]
+
+// The person behind the atelier: shown in the hero and in the legal pages.
+export const owner = "Svenja Storchenegger"
 
 // The one main action of the site, used in the header, the hero and the mobile menu.
 export const cta = { label: "Termin vereinbaren", href: `/#${anchors.contact}` }
@@ -51,9 +55,10 @@ export const cta = { label: "Termin vereinbaren", href: `/#${anchors.contact}` }
 export const appointments = "Termine nach Vereinbarung"
 
 export const hero = {
-  // The atelier name (site.name) is the main heading and types itself in on load; the tagline sits
-  // right below it, as on the flyer, and the lead continues it ("Atelier …für handgefertigte
-  // Unikate").
+  // A small typewriter line above the name: who and where, so the first screen answers both.
+  eyebrow: `${owner} · Tägerwilen`,
+  // The atelier name (site.name) is the main heading; the tagline sits right below it, as on the
+  // flyer, and the lead continues it ("Atelier …für handgefertigte Unikate").
   tagline: "Atelier",
   lead: "…für handgefertigte Unikate, Schnitt & Design, Accessoires, individuelle Änderungen und Reparaturen",
   cta,
@@ -67,7 +72,7 @@ export const hero = {
   },
 }
 
-// The statement between hero and about: one sentence in large type.
+// The statement between Impressionen and Über mich: one sentence in large type.
 export const statement = {
   text: "Mich begeistern Kleider, die bleiben – Stücke, die gut sitzen, lange halten und eine Geschichte erzählen.",
   // Signs the sentence, next to a small heart.
@@ -137,7 +142,7 @@ export const services: {
   ],
 }
 
-// Sprüche: quotes Svenja likes, shown one at a time between Angebot and Impressionen; they change
+// Sprüche: quotes Svenja likes, shown one at a time between Angebot and Kontakt; they change
 // on their own. Any number works. `style: "caps"` sets a quote in spaced capitals instead of the
 // serif face; `lang` is only needed when a quote is not in German (for screen readers).
 export type Quote = { text: string; author: string; style?: "serif" | "caps"; lang?: string }

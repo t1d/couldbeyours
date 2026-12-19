@@ -8,10 +8,12 @@ import { hero } from "@/lib/content"
 
 <section
   aria-labelledby="hero-titel"
-  class="wrap pt-10 pb-16 md:pt-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-24"
+  class="wrap pt-10 pb-16 md:pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-16 lg:pb-24"
 >
-  <div class="lg:col-span-6 lg:pb-10">
-    <h1 id="hero-titel">
+  <!-- 7/5: the wider text column lets the name grow larger than every section heading (L7). -->
+  <div class="lg:col-span-7">
+    <p class="label text-ink-muted">{hero.eyebrow}</p>
+    <h1 id="hero-titel" class="mt-4">
       <!-- The name is as wide as its column allows: the heart and 14 letters come to about 9.5em,
            so 10cqi keeps them on one line at every screen width. -->
       <span class="name block">
@@ -43,17 +45,17 @@ import { hero } from "@/lib/content"
     </ul>
   </div>
 
-  <div class="-mx-5 mt-12 sm:mx-0 lg:col-span-6 lg:mt-0">
+  <div class="-mx-(--page-pad) mt-12 sm:mx-0 lg:col-span-5 lg:mt-0">
     <!-- Largest image above the fold: load it right away instead of lazily. -->
     <Picture
       src={hero.image.src}
       alt={hero.image.alt}
       formats={["avif", "webp"]}
       widths={[480, 800, 1200, 1600]}
-      sizes="(min-width: 1152px) 520px, (min-width: 1024px) 45vw, 100vw"
+      sizes="(min-width: 1152px) 416px, (min-width: 1024px) 36vw, 100vw"
       loading="eager"
       fetchpriority="high"
-      class="aspect-4/5 w-full object-cover lg:aspect-auto lg:h-[min(46rem,calc(100svh-9rem))]"
+      class="aspect-4/5 w-full object-cover"
     />
   </div>
 </section>
@@ -64,6 +66,6 @@ import { hero } from "@/lib/content"
   }
 
   .name :global(.wordmark) {
-    font-size: clamp(1.75rem, 10cqi, 3.5rem);
+    font-size: clamp(1.75rem, 10cqi, 4rem);
   }
 </style>
