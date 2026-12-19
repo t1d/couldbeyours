@@ -9,7 +9,7 @@ Fluid values run from a 360px screen to 1216px, where the container stops growin
 
 ## Size classes and breakpoints
 
-| Class    | Width      | Tailwind | Material 3 class (dp)          | What changes here                                      |
+| Class    | Width      | Tailwind | Material 3 breakpoint (dp)     | What changes here                                      |
 | -------- | ---------- | -------- | ------------------------------ | ------------------------------------------------------ |
 | compact  | < 40rem    | —        | compact < 600                  | one column, page margin 1.25rem, hero photo full width |
 | medium   | 40 – 64rem | `sm`     | medium 600–839, expanded start | page margin 2rem; picture + text may pair up           |

@@ -2,15 +2,21 @@
 
 ## Guiding articles (chosen by the site's owner)
 
-- NN/g, Homepage Design: 5 Fundamental Principles —
+- NN/g, Homepage Design: 5 Fundamental Principles (Huei-Hsin Wang, 15 March 2024) —
   https://www.nngroup.com/articles/homepage-design-principles/
-- Tilda Education, Web design principles — https://tilda.education/en/web-design-principles
+- Tilda Education, 10 Principles Of Good Web Design —
+  https://tilda.education/en/web-design-principles
+
+Both were read in full on 19 December 2026 for [hierarchy.md](hierarchy.md).
 
 ## Design systems: how layout is specified
 
-- Material 3, window size classes and breakpoints —
+- Material 3, breakpoints (formerly "window size classes"): compact < 600dp, medium 600–839,
+  expanded 840–1199, large 1200–1599, extra-large ≥ 1600; margins 16dp compact, 24dp medium —
   https://m3.material.io/foundations/layout/applying-layout/window-size-classes,
-  https://m3.material.io/foundations/layout/breakpoints/large-extra-large
+  https://m3.material.io/foundations/layout/breakpoints/compact,
+  https://m3.material.io/foundations/layout/breakpoints/medium. The site renders in the browser;
+  read it with a browser, not curl.
 - Android, window size classes — https://developer.android.com/develop/ui/compose/layouts/adaptive/window-size-classes
 - Material, spacing methods — https://material.io/design/layout/spacing-methods.html
 - IBM Carbon, 2x grid — https://carbondesignsystem.com/elements/2x-grid/overview/ ; values from

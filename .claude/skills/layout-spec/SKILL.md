@@ -74,7 +74,8 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
 - **L5 MUST** Fixed distances: label → heading 1rem (`mt-4`), heading → intro 1.5rem (`mt-6`),
   heading block → content 3rem (`mt-12`), paragraph → paragraph 1.25rem (`space-y-5`), text →
   buttons 2rem (`mt-8`). Layout distances use the steps 4, 5, 6, 8, 10, 12, 16, 20, 24, 28 of the
-  0.25rem unit; half steps (`2.5`, `3.5`) only inside small components.
+  0.25rem unit; half steps (`2.5`, `3.5`) only inside small components. What belongs together
+  sits closer: the space inside a group is smaller than the space around it (Tilda, proximity).
 - **L6 MUST** Two bands with the same tinted background (`sage`, `tint`) never touch. Two white
   bands may follow each other when the second is `space="tight"` or a seam marks the boundary.
 
@@ -103,21 +104,23 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
 
 - **L13 MUST** After the intro, the first screen at 390 × 844 and at 1280 × 800 shows: the
   wordmark once as the biggest text, "Svenja", her craft (Schneiderin / Atelier), "Tägerwilen",
-  and the main button in full — and, once there is one, a real photo of her work.
+  and the main button in full — and, once there is one, a real photo of her work. SHOULD: the
+  next band peeks in at the bottom, so the hero doesn't look like the whole page (NN/g 3.1).
 - **L14 MUST** One wording for the main button everywhere (`cta.label` in `content.ts`). At most
   one filled `.btn` per screen besides the header's. A button follows the hero, the offer
   (Angebot) and the contact section; the header shows it from `md`, the menu below `md`.
 - **L15 SHOULD** A fact appears at most twice on the page. The ways to reach Svenja live in Kontakt;
   the footer signs off (seam, wordmark, tagline, legal links).
-- **L16 MUST** An intro that covers the page lasts at most 1.5s (aim for 1.2s), plays once per
-  visit and never with "reduce motion". Anything that changes on its own has a visible pause
-  control.
+- **L16 MUST** An intro that covers the page is a splash screen (NN/g 5.4): at most 1.2s, clicks
+  go through to the page, once per visit, never with "reduce motion". Anything that moves on its
+  own for more than 5s has a visible pause control (WCAG 2.2.2).
 
 **Touch and focus**
 
 - **L17 MUST** Below `lg`, everything tappable is at least 44 × 44px: `.btn` (48px), `.btn-round`
-  (44px), `.tap` on small text links. `.btn-sm` (40px) only from `lg`. Links inside running text
-  are exempt. The 2px focus ring shows on every band (`.on-ink` on dark ones).
+  (44px), `.tap` on small text links. `.btn-sm` (40px) only from `lg`; from `lg` the minimum is
+  24 × 24px (WCAG 2.5.8). Links inside running text are exempt. The 2px focus ring shows on every
+  band (`.on-ink` on dark ones).
 
 **Character**
 
