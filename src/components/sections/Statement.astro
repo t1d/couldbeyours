@@ -8,11 +8,18 @@ import { statement } from "@/lib/content"
 <Section aria-label="Haltung" space="tight">
   <figure class="mx-auto max-w-4xl text-center">
     <blockquote>
-      <p class="font-heading text-3xl leading-[1.2] font-medium text-balance sm:text-4xl lg:text-5xl">
+      <p
+        class="font-heading text-3xl leading-[1.2] font-medium text-balance sm:text-4xl lg:text-5xl"
+        data-reveal="split"
+      >
         {statement.text}
       </p>
     </blockquote>
-    <figcaption class="mt-8 inline-flex items-center gap-2.5 text-sm tracking-[0.25em] uppercase">
+    <figcaption
+      class="mt-8 inline-flex items-center gap-2.5 text-sm tracking-[0.25em] uppercase"
+      data-reveal
+      data-delay="500"
+    >
       <LogoHeart class="h-4 w-auto text-sage-deep" />
       {statement.author}
     </figcaption>

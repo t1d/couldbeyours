@@ -9,21 +9,28 @@ import { hero } from "@/lib/content"
 <section
   aria-labelledby="hero-titel"
   class="wrap pt-10 pb-16 md:pt-16 lg:grid lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-24"
+  data-after-intro
 >
   <div class="lg:col-span-6 lg:pb-10">
     <h1 id="hero-titel">
       <!-- The name is as wide as its column allows: the heart and 14 letters come to about 9.5em,
            so 10cqi keeps them on one line at every screen width. -->
-      <span class="name block">
+      <span class="name block" data-reveal="blur">
         <Wordmark />
       </span>
-      <span class="mt-4 block text-3xl font-light tracking-[0.15em] sm:text-4xl">
+      <span
+        class="mt-4 block text-3xl font-light tracking-[0.15em] sm:text-4xl"
+        data-reveal
+        data-delay="150"
+      >
         {hero.tagline}
       </span>
     </h1>
-    <p class="mt-8 max-w-md text-lg leading-relaxed text-ink-muted">{hero.lead}</p>
+    <p class="mt-8 max-w-md text-lg leading-relaxed text-ink-muted" data-reveal data-delay="300">
+      {hero.lead}
+    </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4" data-reveal data-delay="450">
       <a href={hero.cta.href} class="btn max-sm:w-full">
         {hero.cta.label}
         <ArrowRight strokeWidth={1.5} aria-hidden="true" />
@@ -33,7 +40,11 @@ import { hero } from "@/lib/content"
       </a>
     </div>
 
-    <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-sm text-ink-muted">
+    <ul
+      class="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-sm text-ink-muted"
+      data-stagger
+      data-delay="600"
+    >
       {hero.facts.map((fact) => (
         <li class="flex items-center gap-2.5">
           <LogoHeart class="h-3 w-auto text-sage-deep" />
@@ -43,7 +54,7 @@ import { hero } from "@/lib/content"
     </ul>
   </div>
 
-  <div class="-mx-5 mt-12 sm:mx-0 lg:col-span-6 lg:mt-0">
+  <div class="-mx-5 mt-12 sm:mx-0 lg:col-span-6 lg:mt-0" data-reveal="blur" data-delay="200">
     <!-- Largest image above the fold: load it right away instead of lazily. -->
     <Picture
       src={hero.image.src}

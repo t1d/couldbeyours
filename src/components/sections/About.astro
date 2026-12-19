@@ -15,7 +15,7 @@ const [lead, ...paragraphs] = about.paragraphs
   tone="sage"
   wrapClass="lg:grid lg:grid-cols-12 lg:items-center lg:gap-16"
 >
-  <div class="lg:col-span-5">
+  <div class="lg:col-span-5" data-reveal="blur">
     <Picture
       src={about.image.src}
       alt={about.image.alt}
@@ -33,10 +33,14 @@ const [lead, ...paragraphs] = about.paragraphs
       emphasis={about.emphasis}
       id={headingId}
     />
-    <p class="mt-8 max-w-prose font-heading text-2xl leading-[1.35] font-medium text-pretty">
+    <p
+      class="mt-8 max-w-prose font-heading text-2xl leading-[1.35] font-medium text-pretty"
+      data-reveal
+      data-delay="200"
+    >
       {lead}
     </p>
-    <div class="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
+    <div class="mt-6 max-w-prose space-y-5 text-lg leading-relaxed" data-stagger data-delay="300">
       {paragraphs.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
