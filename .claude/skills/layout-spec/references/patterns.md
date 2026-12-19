@@ -45,16 +45,23 @@ Picture and text side by side from `lg`, stacked below.
 ```
 
 Mirror it (7/5, picture right) to vary the rhythm from one split to the next. Between `sm` and
-`lg`, if the picture would leave half the row empty, use `sm:grid sm:grid-cols-2 sm:gap-x-8`.
+`lg`, if the picture would leave half the row empty, put it beside the heading
+(`sm:grid sm:grid-cols-2 sm:gap-x-8`), not beside running text: half of a 640px screen holds
+about 30 characters per line (L10).
 
 ### Card list (Grid)
 
 Numbered cards on a tint: Angebot.
 
-- `grid gap-4 sm:grid-cols-2 lg:gap-5`. Four cards stay 2 × 2: four across, the card text gets
-  about 30 characters per line even at the full container width, below the 35 of L10.
-- Card: `bg-paper-deep p-7`, number in italic serif sage (decorative, `aria-hidden`), `h3`, text,
-  price pinned to the bottom (`mt-auto`).
+- `grid gap-4 lg:grid-cols-2 lg:gap-5`: one column below `lg`, 2 × 2 from there. Four across
+  leave about 25 characters per line, two columns at 640–720px about 30: both below the 35 of
+  L10.
+- From `sm` the number sits beside the title: `sm:grid sm:grid-cols-[3.5rem_1fr]
+sm:grid-rows-[auto_auto_1fr] sm:gap-x-6`, number and `h3` `sm:self-baseline`, the rest
+  `sm:col-start-2`. It keeps the single column short and gives the text 45–57 characters.
+- Card: `bg-paper-deep p-7`, number in italic serif sage (decorative, `aria-hidden`), `h3`, text
+  (`max-w-md`), price pinned to the bottom (`mt-auto`, from `sm` `self-end` in the last row), so
+  the prices of a row sit level.
 
 ### Ruled list (Stack with borders)
 
@@ -93,8 +100,8 @@ view()`, visible without support). The intro's logo could land in the masthead.
 ### Angebot as an order ticket
 
 A ruled `<ol>` like the contact list. Each row: number in Courier ("01"), title in Cormorant, text
-up to 60 characters per line, the price on the right behind a dotted leader; a button below the
-list (L14). Fixes the narrow cards and matches Kontakt.
+up to 60 characters per line, the price on the right behind a dotted leader; the button below
+stays (L14). An alternative to the cards that matches Kontakt.
 
 ### Seams and notches as structure
 

@@ -63,8 +63,9 @@ in a code comment. Cite rules by number (L7) in reviews and commit messages.
   (the button joins the menu button). Smaller adjustments (a font size, a gap) may use `sm` or `lg` too.
 - **L3 MUST** From `lg`, side-by-side layouts use the 12-column grid with one gutter, 4rem:
   6/6, 5/7 or 7/5. A block's left edge starts at column 1, 6, 7 or 8 — no other positions. Below
-  `lg` everything is one column; from `sm` a picture and its text may sit side by side when the
-  picture would otherwise leave half the row empty.
+  `lg` everything is one column; from `sm` a picture and its heading may sit side by side when
+  the picture would otherwise leave half the row empty, as long as text keeps 35 characters per
+  line (L10).
 
 **Spacing**
 
@@ -155,7 +156,7 @@ A new exception goes on this list with its reason. It must not break L1, L10, L1
 ## Verify
 
 1. `npm run build`, then `npm run layout:check`. The script serves `dist/`, opens `/`,
-   `/impressum/` and `/datenschutz/` at 360, 390, 768, 1024, 1280 and 1600px with "reduce motion",
+   `/impressum/` and `/datenschutz/` at 360, 390, 640, 768, 1024, 1280 and 1600px with "reduce motion",
    saves full-page and first-screen screenshots to `.layout-check/`, and checks L1/L9 (sideways
    scrolling), L6, L7, L10, L11, L13 and L17. It exits with 1 when a MUST rule fails. Options:
    `--url http://localhost:4321` (check a running server), `--widths 390,1280`, `--pages /`.

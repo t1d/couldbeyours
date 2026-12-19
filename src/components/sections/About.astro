@@ -5,7 +5,8 @@ import SectionHeading from "@/components/SectionHeading.astro"
 import { about, anchors } from "@/lib/content"
 
 const headingId = `${anchors.about}-titel`
-// The first paragraph is set larger, in the serif face, as the way into the text.
+// The first paragraph is set larger, in the serif face, as the way into the text. Both are set in
+// rem, not max-w-prose: 65ch of Jost is about 90 characters (layout spec, L10).
 const [lead, ...paragraphs] = about.paragraphs
 ---
 
@@ -33,10 +34,10 @@ const [lead, ...paragraphs] = about.paragraphs
       emphasis={about.emphasis}
       id={headingId}
     />
-    <p class="mt-8 max-w-prose font-heading text-2xl leading-[1.35] font-medium text-pretty">
+    <p class="mt-8 max-w-[38rem] font-heading text-2xl leading-[1.35] font-medium text-pretty">
       {lead}
     </p>
-    <div class="mt-6 max-w-prose space-y-5 text-lg leading-relaxed">
+    <div class="mt-6 max-w-[34rem] space-y-5 text-lg leading-relaxed">
       {paragraphs.map((paragraph) => (
         <p>{paragraph}</p>
       ))}

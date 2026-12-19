@@ -29,7 +29,7 @@ const root = resolve(fileURLToPath(new URL("../../../..", import.meta.url)))
 const { values: options } = parseArgs({
   options: {
     url: { type: "string" },
-    widths: { type: "string", default: "360,390,768,1024,1280,1600" },
+    widths: { type: "string", default: "360,390,640,768,1024,1280,1600" },
     pages: { type: "string", default: "/,/impressum/,/datenschutz/" },
     out: { type: "string", default: join(root, ".layout-check") },
     motion: { type: "boolean", default: false },
@@ -42,8 +42,9 @@ if (options.help) {
   process.exit(0)
 }
 
-// Screen heights that go with the widths: two phones, a tablet, a small laptop, a laptop, a desktop.
-const heights = { 360: 780, 390: 844, 768: 1024, 1024: 768, 1280: 800, 1600: 900 }
+// Screen heights that go with the widths: two phones, a phone on its side (the sm edge, where two
+// columns are narrowest), a tablet, a small laptop, a laptop, a desktop.
+const heights = { 360: 780, 390: 844, 640: 360, 768: 1024, 1024: 768, 1280: 800, 1600: 900 }
 // L13 is checked at these two screens only.
 const referenceScreens = ["390x844", "1280x800"]
 const firstScreenMustShow = [

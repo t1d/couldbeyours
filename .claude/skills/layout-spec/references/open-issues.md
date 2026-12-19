@@ -1,7 +1,8 @@
 # Open issues
 
 Where the code breaks the spec. Found at the layout review of 18 December 2026 (screenshots at 390,
-768, 1024, 1280, 1600px; measured in the browser); the P1 entries were fixed on 19 December 2026.
+768, 1024, 1280, 1600px; measured in the browser); the P1 entries and the line lengths were fixed on
+19 December 2026.
 Line numbers are from that state. Delete an entry once it is fixed; add one when you find a new
 break you don't fix right away.
 
@@ -11,18 +12,16 @@ None open.
 
 ## P2
 
-- **Lines too long in Über mich** (L10): 88–89 characters at 768px, because `max-w-prose` is
-  65ch. `src/components/sections/About.astro:36, 39`. The portrait (`sm:max-w-md`, line 25) leaves
-  the right half empty between 640 and 1023px (L3).
-- **Service cards too narrow** (L10): 20–28 characters per line at 1024, 1280 and 1600 with four
-  columns. `Services.astro:21` (`lg:grid-cols-4`). The heading block uses `md:flex` (line 11, L2)
-  and wraps onto three lines at 768.
+- **Über mich portrait leaves the right half empty** between 640 and 1023px (L3): it is
+  `sm:max-w-md` (`src/components/sections/About.astro:26`) above the text. Two columns there
+  would leave the text fewer than 35 characters per line at 640 (L10); a landscape crop or the
+  heading beside the portrait would not.
 - **Hero photo 704 × 880px between 640 and 1023px**: the hero is about 1,400px tall at 768. A 4:3
   crop between `sm` and `lg` would keep it near one screen (L11). `Hero.astro:58`.
-- **Columns don't line up** (L3): at 1280 the footer's second column and the intros of Angebot and
+- **Columns don't line up** (L3): at 1280 the footer's second column and the intro of
   Impressionen start off the column lines. Gutters: `gap-x-12` (Gallery:35), `gap-x-6`
-  (SiteFooter:23), `gap-x-16` elsewhere; Services and Gallery place their intro with
-  `justify-between` (Services:11) / `justify-self-end` (Gallery:43).
+  (SiteFooter:23), `gap-x-16` elsewhere; Gallery places its intro with `justify-self-end`
+  (Gallery:43). Angebot shows the fix: intro in `lg:col-span-5` of the 12 columns.
 - **Footer repeats Kontakt** (L15): channels and the button again, and a full screen tall from `lg`.
   `src/components/SiteFooter.astro:16` (`lg:min-h-svh`), lines 23–40.
 - **Intro blocks the page for 3.3s** on every arrival from outside (L16).

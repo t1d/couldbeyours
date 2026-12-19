@@ -129,7 +129,7 @@ layout; for people it is the design spec. Where the site still breaks a rule is 
 `references/open-issues.md`.
 
 `npm run build && npm run layout:check` opens `/`, `/impressum/` and `/datenschutz/` at 360, 390,
-768, 1024, 1280 and 1600 px, saves screenshots to `.layout-check/` and checks the rules that can be
+640, 768, 1024, 1280 and 1600 px, saves screenshots to `.layout-check/` and checks the rules that can be
 measured (sideways scrolling, line length, heading sizes, neighbouring backgrounds, images, the
 first screen, tap targets). It uses Playwright's Chromium (`npx playwright install chromium`, once)
 or an installed Google Chrome. It is a review tool, not part of `npm run check`: as long as there
