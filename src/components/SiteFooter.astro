@@ -10,27 +10,26 @@ const linkClass = "draw tap inline-flex items-center gap-1.5 hover:text-paper"
 const channels = [contact.channels.whatsapp, contact.channels.email, contact.channels.instagram]
 ---
 
-<!-- The close: on a desktop one dark screen, set in as a rounded tile like the photos. The seam
-     from the flyer along its top, the wordmark as wide as the page, the main action and the ways
-     to reach the atelier, then the links. -->
+<!-- The close: a compact dark block, set in as a rounded tile like the photos. The seam from the
+     flyer along its top, the wordmark as wide as the page, the main action and the ways to reach
+     the atelier, then the links. -->
 <footer class="p-2 sm:p-3">
   <div class="on-ink rounded-(--tile-radius) bg-footer text-paper/80">
-    <div class="wrap flex flex-col justify-between gap-16 pt-8 pb-10 lg:min-h-[calc(100svh-1.5rem)] lg:pb-[4.5rem]">
+    <div class="wrap flex flex-col justify-between gap-10 pt-6 pb-6 lg:pb-8">
       <div>
         <Seam class="text-paper/40" />
-        <div class="name mt-16 md:mt-24 lg:mt-28">
+        <div class="name mt-8 md:mt-12">
           <Wordmark class="text-paper" />
         </div>
 
-        <div class="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-x-6">
+        <div class="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-x-6">
           <div class="lg:col-span-6">
-            <p class="label normal-case">{footer.tagline}</p>
-            <a href={cta.href} class="btn mt-6 max-sm:w-full">
+            <a href={cta.href} class="btn max-sm:w-full">
               {cta.label}
               <ArrowRight strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
-          <ul class="space-y-4 lg:col-span-6 lg:col-start-7">
+          <ul class="space-y-3 lg:col-span-6 lg:col-start-7">
             {channels.map((channel) => (
               <li>
                 <span class="label block normal-case">{channel.label}</span>
