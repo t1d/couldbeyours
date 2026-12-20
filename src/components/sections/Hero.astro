@@ -1,7 +1,6 @@
 ---
 import { Picture } from "astro:assets"
 import { ArrowRight } from "lucide-react"
-import LogoHeart from "@/components/LogoHeart.astro"
 import Wordmark from "@/components/Wordmark.astro"
 import { hero } from "@/lib/content"
 ---
@@ -32,15 +31,6 @@ import { hero } from "@/lib/content"
         {hero.secondary.label}
       </a>
     </div>
-
-    <ul class="mt-8 flex flex-wrap gap-x-7 gap-y-2 text-sm text-ink-muted">
-      {hero.facts.map((fact) => (
-        <li class="flex items-center gap-2.5">
-          <LogoHeart class="h-3 w-auto text-sage-deep" />
-          {fact}
-        </li>
-      ))}
-    </ul>
   </div>
 
   <div class="mt-12 lg:col-span-6 lg:mt-0">

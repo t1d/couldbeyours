@@ -58,8 +58,6 @@ export const hero = {
   lead: "…für handgefertigte Unikate, Schnitt & Design, Accessoires, individuelle Änderungen und Reparaturen",
   cta,
   secondary: { label: "Angebot ansehen", href: `#${anchors.services}` },
-  // Hard facts under the buttons; both are stated again further down the page.
-  facts: ["Erstgespräch kostenlos", "Änderungen ab CHF 20"],
   image: {
     src: heroImage,
     // TODO: replace the placeholder photo and describe it here.
