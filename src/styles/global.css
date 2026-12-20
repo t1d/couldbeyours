@@ -98,6 +98,13 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.25rem; /* near-square corners: calm and timeless */
+  /* Photos are the exception: rounded tiles (.photo-tile), rounder from the "sm" breakpoint up. */
+  --photo-radius: 1.125rem;
+  --photo-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent),
+    0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
+    0 10px 18px -10px color-mix(in oklab, var(--ink) 12%, transparent),
+    0 34px 60px -30px color-mix(in oklab, var(--ink) 22%, transparent);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   /* The hand-drawn dashes of the flyer, as a mask tile (.seam). */
   --seam: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='10' viewBox='0 0 240 10'><path d='M2 4.4Q8 4.4 14 5.3M23 4.2Q29 4.1 36 5.0M44 4.3Q49 4.9 54 4.9M61 5.2Q67 5.6 72 5.8M81 4.2Q90 4.7 99 5.6M106 4.7Q112 4.8 117 5.6M126 4.8Q133 4.5 141 5.1M148 5.3Q153 4.9 159 4.9M168 4.6Q175 5.3 182 5.5M189 5.0Q197 5.6 204 5.7M212 4.3Q221 4.8 231 4.9' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/></svg>");
@@ -198,6 +205,7 @@
 @media (min-width: 40rem) {
   :root {
     --page-pad: 2rem;
+    --photo-radius: 1.75rem;
   }
 }
 
@@ -312,6 +320,18 @@
   .on-ink .btn:hover,
   .on-ink .btn:focus-visible {
     border-color: var(--sage-light);
+  }
+
+  /* Photos and their placeholders: rounded tiles with a soft, layered shadow, after the cards of
+     fairsite.ch. Deliberately rounder than --radius: photos read as objects laid on the table.
+     Used on the element that clips the photo (an <img> or its frame). */
+  .photo-tile {
+    border-radius: var(--photo-radius);
+    background: var(--sage-light);
+    box-shadow: var(--photo-shadow);
+    overflow: hidden;
+    /* Keeps the rounded corners clipping a photo that zooms (Safari). */
+    isolation: isolate;
   }
 
   /* Square icon buttons (lightbox), with the same corners as .btn. */

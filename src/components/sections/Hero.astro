@@ -43,7 +43,7 @@ import { hero } from "@/lib/content"
     </ul>
   </div>
 
-  <div class="-mx-5 mt-12 sm:mx-0 lg:col-span-6 lg:mt-0">
+  <div class="mt-12 lg:col-span-6 lg:mt-0">
     <!-- Largest image above the fold: load it right away instead of lazily. -->
     <Picture
       src={hero.image.src}
@@ -53,7 +53,7 @@ import { hero } from "@/lib/content"
       sizes="(min-width: 1152px) 520px, (min-width: 1024px) 45vw, 100vw"
       loading="eager"
       fetchpriority="high"
-      class="aspect-4/5 w-full object-cover lg:aspect-auto lg:h-[min(46rem,calc(100svh-9rem))]"
+      class="photo-tile aspect-4/5 w-full object-cover lg:aspect-auto lg:h-[min(46rem,calc(100svh-9rem))]"
     />
   </div>
 </section>
