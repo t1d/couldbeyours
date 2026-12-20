@@ -45,6 +45,11 @@ const ogImage = new URL(site.ogImage, Astro.site).href
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="build" content={`${buildInfo.branch}@${buildInfo.commit}`} />
+    <!-- Scroll animations hide their elements only once this class is set, so the page never stays
+         blank without JavaScript. -->
+    <script is:inline>
+      document.documentElement.classList.add("js")
+    </script>
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased">
     <a
@@ -58,5 +63,11 @@ const ogImage = new URL(site.ogImage, Astro.site).href
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import { reveal, scrollThread } from "@/scripts/reveal"
+
+      reveal()
+      scrollThread()
+    </script>
   </body>
 </html>
