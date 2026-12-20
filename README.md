@@ -68,7 +68,7 @@ src/
   lib/legal.ts          the texts of Impressum and Datenschutz
   lib/instagram.ts      fetches the newest Instagram posts while the site is built
   lib/                  other helpers
-  scripts/              client scripts of the gallery (photo wall, lightbox) and the shared
+  scripts/              client scripts of the gallery (lightbox) and the shared
                         "reduce motion" check
   assets/images/        photos, optimised at build time by astro:assets
   styles/               global.css: Tailwind setup, fonts, theme tokens, buttons and the page grid
@@ -83,8 +83,8 @@ without it, just more plainly. What there is:
 - `sections/Quotes.astro`: the Sprüche change on their own every eight seconds, with a cross-fade.
   The change waits while the pointer is on a quote; a swipe moves on. Without JavaScript, or with
   "reduce motion" on, all quotes are listed one below the other.
-- `sections/Gallery.astro` with `scripts/photo-wall.ts` and `scripts/lightbox.ts`: dragging the
-  photo wall (with buttons) and the lightbox.
+- `sections/Gallery.astro` with `scripts/lightbox.ts`: a photo of the tile grid opens large in a
+  lightbox.
 - `SiteHeader.astro`: a few lines that close the mobile menu (itself a native popover).
 
 Everything else that moves is CSS: the intro with the logo, the heart that beats when the logo in
