@@ -53,9 +53,10 @@ const channels = [
     </ul>
   </div>
 
-  <!-- The card is sewn on like a label: a dashed seam runs just inside its edge. -->
-  <div class="mt-16 bg-sage-light p-3 lg:col-span-5 lg:mt-0 lg:self-start">
-    <div class="space-y-10 border-[1.5px] border-dashed border-sage-deep/50 p-7 sm:p-9">
+  <!-- The card is sewn on like a label: a dashed seam runs just inside its edge, its corners
+       following the card's rounded ones. -->
+  <div class="mt-16 rounded-(--tile-radius) bg-sage-light p-3 lg:col-span-5 lg:mt-0 lg:self-start">
+    <div class="space-y-10 rounded-[calc(var(--tile-radius)-0.75rem)] border-[1.5px] border-dashed border-sage-deep/50 p-7 sm:p-9">
       <div>
         <p class="label flex items-center gap-2.5">
           <LogoHeart class="h-3 w-auto text-sage-deep" />
