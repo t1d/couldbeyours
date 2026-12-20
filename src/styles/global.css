@@ -314,7 +314,7 @@
     border-color: var(--sage-light);
   }
 
-  /* Square icon buttons (photo wall and lightbox), with the same corners as .btn. */
+  /* Square icon buttons (lightbox), with the same corners as .btn. */
   .btn-round {
     display: inline-flex;
     width: 2.75rem;

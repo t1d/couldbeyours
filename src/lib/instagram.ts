@@ -53,7 +53,7 @@ function shorten(caption: string | undefined, max = 110) {
 }
 
 function toPhoto(media: Media): Photo | null {
-  // A video shows its cover photo and links to the post, since the wall only shows photos.
+  // A video shows its cover photo and links to the post, since the grid only shows photos.
   const video = media.media_type === "VIDEO"
   const src = video ? media.thumbnail_url : media.media_url
   if (!src) return null

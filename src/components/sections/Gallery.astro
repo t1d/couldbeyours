@@ -1,7 +1,8 @@
 ---
 // Impressionen: the newest posts of the atelier's Instagram account (src/lib/instagram.ts), or the
-// photos from content.ts while the account is not connected. The photos sit on a wall that scrolls
-// sideways; a photo opens large in a lightbox, a video links to its post on Instagram.
+// photos from content.ts while the account is not connected. Six photos sit in a grid of rounded
+// tiles, two side by side in three rows (after the cards of fairsite.ch); a photo opens large in a
+// lightbox, a video links to its post on Instagram.
 import { getImage } from "astro:assets"
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react"
 import { Instagram } from "@/components/icons/instagram"
@@ -12,12 +13,8 @@ import { latestPhotos } from "@/lib/instagram"
 
 const headingId = `${anchors.gallery}-titel`
 
-const feed = await latestPhotos(instagram.feedLimit)
-const photos: Photo[] = feed.length > 0 ? feed : gallery.images
-
-// Every photo is the same height, its width set by its shape, so the row has one floor and one
-// ceiling. The pattern repeats after three photos.
-const shapes = ["aspect-4/5", "aspect-square", "aspect-3/4"]
+const feed = await latestPhotos(gallery.count)
+const photos: Photo[] = (feed.length > 0 ? feed : gallery.images).slice(0, gallery.count)
 
 // Without JavaScript a tile links straight to a large version of its photo; with it, the photo
 // opens in the lightbox. Videos have no large photo: they link to the post.
@@ -57,56 +54,36 @@ const large = await Promise.all(
     </div>
   </div>
 
-  <!-- The wall scrolls sideways: natively with touch and trackpads, by dragging with a mouse (see
-       the script). It is as wide as the screen, but its first photo starts on the container's left
-       line, and the next photo always peeks in on the right. "relative" keeps the screen-reader-only
-       texts inside the tiles from stretching the page. -->
-  <ul class="wall relative mt-12 flex items-start gap-5 overflow-x-auto pb-4 sm:gap-6" data-wall>
-    {photos.map((photo, index) => {
-      const position = viewable.indexOf(photo)
-      return (
-        <li class="tile shrink-0">
-          <a
-            href={photo.link ?? large[position].src}
-            class="tile-frame block overflow-hidden"
-            data-index={photo.link ? undefined : position}
-            target={photo.link ? "_blank" : undefined}
-            rel={photo.link ? "noopener" : undefined}
-          >
-            <PhotoImage
-              {photo}
-              widths={[320, 480, 640, 960]}
-              sizes="(min-width: 1024px) 22rem, 70vw"
-              class={`h-[clamp(17rem,40svh,22.5rem)] w-auto object-cover ${shapes[index % shapes.length]}`}
-            />
-            <span class="sr-only">
-              {photo.link ? "(Video auf Instagram ansehen)" : "(Grossansicht)"}
-            </span>
-          </a>
-        </li>
-      )
-    })}
-  </ul>
-
-  <!-- Shown by the script when the photos do not all fit: a hint, and buttons for anyone who would
-       rather click than drag. -->
-  <div class="wrap pb-20 md:pb-28">
-    <div class="mt-6 flex items-center justify-between gap-5" data-controls hidden>
-      <p class="text-sm text-ink-muted">
-        <span class="pointer-coarse:hidden">{gallery.hint.drag}</span>
-        <span class="hidden pointer-coarse:inline">{gallery.hint.swipe}</span>
-      </p>
-      <div class="flex gap-2">
-        <button type="button" class="btn-round" data-prev>
-          <ArrowLeft className="size-5" strokeWidth={1.5} aria-hidden="true" />
-          <span class="sr-only">Zurückblättern</span>
-        </button>
-        <button type="button" class="btn-round" data-next>
-          <ArrowRight className="size-5" strokeWidth={1.5} aria-hidden="true" />
-          <span class="sr-only">Weiterblättern</span>
-        </button>
-      </div>
-    </div>
+  <!-- Two square tiles side by side, three rows: the same grid on every screen, only the gaps and
+       corners grow with it. The grid stays narrower than the page so the six photos fit in about
+       one and a half screens. -->
+  <div class="wrap pt-12 pb-20 md:pt-14 md:pb-28">
+    <ul class="grid max-w-3xl grid-cols-2 gap-3 sm:gap-4 lg:mx-auto lg:gap-5" data-grid>
+      {photos.map((photo) => {
+        const position = viewable.indexOf(photo)
+        return (
+          <li>
+            <a
+              href={photo.link ?? large[position].src}
+              class="tile block aspect-square overflow-hidden"
+              data-index={photo.link ? undefined : position}
+              target={photo.link ? "_blank" : undefined}
+              rel={photo.link ? "noopener" : undefined}
+            >
+              <PhotoImage
+                {photo}
+                widths={[320, 480, 640, 960]}
+                sizes="(min-width: 1024px) 24rem, 50vw"
+                class="size-full object-cover"
+              />
+              <span class="sr-only">
+                {photo.link ? "(Video auf Instagram ansehen)" : "(Grossansicht)"}
+              </span>
+            </a>
+          </li>
+        )
+      })}
+    </ul>
   </div>
 
   <dialog
@@ -163,57 +140,51 @@ const large = await Promise.all(
 </section>
 
 <style>
-  /* The wall is as wide as the screen; its first photo starts on the container's left line. */
-  .wall {
-    --inset: max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
-    padding-inline: var(--inset);
-    scroll-padding-inline: var(--inset);
-    overscroll-behavior-x: contain;
+  /* Rounded tiles with a soft, layered shadow, as on fairsite.ch. The corners are deliberately
+     rounder than the rest of the site (--radius): photos read as objects laid on the table. */
+  .tile {
+    position: relative;
+    border-radius: 1.125rem;
+    background: var(--sage-light);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent),
+      0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
+      0 10px 18px -10px color-mix(in oklab, var(--ink) 12%, transparent),
+      0 34px 60px -30px color-mix(in oklab, var(--ink) 22%, transparent);
+    /* Keeps the rounded corners clipping the photo while it zooms (Safari). */
+    isolation: isolate;
+    transition:
+      translate 0.6s var(--ease-out),
+      box-shadow 0.6s var(--ease-out);
   }
 
-  /* Once the script runs, the buttons take over from the scrollbar. */
-  .wall.is-enhanced {
-    scrollbar-width: none;
-  }
-
-  .wall.is-enhanced::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Touchscreens: one swipe moves photo by photo. Mouse: free dragging with a glide. */
-  @media (pointer: coarse) {
-    .wall {
-      scroll-snap-type: x mandatory;
-    }
-
+  @media (min-width: 40rem) {
     .tile {
-      scroll-snap-align: start;
+      border-radius: 1.75rem;
     }
   }
 
-  @media (pointer: fine) {
-    .wall.is-enhanced {
-      cursor: grab;
-      user-select: none;
-    }
-  }
-
-  .wall.is-dragging,
-  .wall.is-dragging :global(*) {
-    cursor: grabbing;
-  }
-
-  .wall.is-dragging {
-    scroll-snap-type: none;
-  }
-
-  .tile-frame :global(img) {
+  .tile :global(img) {
     transition: transform 0.9s var(--ease-out);
   }
 
-  /* A photo zooms in a little while the pointer is on it. */
+  .tile:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+
+  /* A tile lifts a little and its photo zooms in while the pointer is on it. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .wall:not(.is-dragging) .tile-frame:hover :global(img) {
+    .tile:hover {
+      translate: 0 -4px;
+      box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent),
+        0 2px 4px color-mix(in oklab, var(--ink) 6%, transparent),
+        0 16px 26px -12px color-mix(in oklab, var(--ink) 16%, transparent),
+        0 44px 70px -30px color-mix(in oklab, var(--ink) 28%, transparent);
+    }
+
+    .tile:hover :global(img) {
       transform: scale(1.04);
     }
   }
@@ -264,15 +235,10 @@ const large = await Promise.all(
 
 <script>
   import { enhanceLightbox } from "@/scripts/lightbox"
-  import { enhanceWall } from "@/scripts/photo-wall"
 
   const gallery = document.querySelector<HTMLElement>("[data-gallery]")
-  const wall = gallery?.querySelector<HTMLElement>("[data-wall]")
-  const controls = gallery?.querySelector<HTMLElement>("[data-controls]")
+  const grid = gallery?.querySelector<HTMLElement>("[data-grid]")
   const dialog = gallery?.querySelector<HTMLDialogElement>("[data-lightbox]")
 
-  if (wall && controls && dialog) {
-    enhanceWall(wall, controls)
-    enhanceLightbox(wall, dialog)
-  }
+  if (grid && dialog) enhanceLightbox(grid, dialog)
 </script>
