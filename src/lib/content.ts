@@ -48,7 +48,7 @@ export const nav = [
 export const cta = { label: "Termin vereinbaren", href: `/#${anchors.contact}` }
 
 // Shown wherever the atelier's hours come up: on the hero's round stamp, in the mobile menu, in
-// the contact section and in the footer.
+// the contact section.
 export const appointments = "Termine nach Vereinbarung"
 
 export const hero = {
@@ -115,19 +115,19 @@ export const services: {
   items: [
     {
       title: "Änderungen",
-      text: "Hosen kürzen, die Taille anpassen, Ärmel einnähen: Ich ändere deine Lieblingsstücke so, dass sie wieder sitzen, als wären sie für dich gemacht.",
+      text: "Hosen kürzen, Taille anpassen, Ärmel einnähen: Deine Lieblingsstücke sitzen wieder wie für dich gemacht.",
     },
     {
       title: "Massanfertigung",
-      text: "Vom ersten Gespräch über die Wahl des Stoffes bis zur letzten Anprobe entsteht ein Kleidungsstück, das es nur einmal gibt – deines.",
+      text: "Vom ersten Gespräch bis zur letzten Anprobe entsteht ein Stück, das es nur einmal gibt.",
     },
     {
       title: "Reparaturen",
-      text: "Ein ausgerissener Saum, ein klemmender Reissverschluss, ein Loch im Lieblingspullover: Vieles lässt sich retten. Flicken ist für mich keine Notlösung, sondern Wertschätzung.",
+      text: "Saum, Reissverschluss oder Loch im Pullover: Vieles lässt sich retten. Flicken ist Wertschätzung.",
     },
     {
       title: "Beratung",
-      text: "Du hast einen Stoff, eine Idee oder ein Kleidungsstück, das nicht ganz stimmt? Wir schauen es gemeinsam an und finden heraus, was möglich ist.",
+      text: "Ein Stoff, eine Idee, ein Stück, das nicht ganz stimmt? Gemeinsam finden wir heraus, was möglich ist.",
     },
   ],
 }
@@ -286,8 +286,6 @@ export const contact = {
 }
 
 export const footer = {
-  // TODO: add the town once it is final, as in site.title.
-  tagline: `Atelier · ${appointments}`,
   links: [
     { label: "Impressum", href: "/impressum/" },
     { label: "Datenschutz", href: "/datenschutz/" },
