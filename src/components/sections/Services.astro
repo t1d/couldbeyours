@@ -19,7 +19,7 @@ const headingId = `${anchors.services}-titel`
 
   <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
     {services.items.map((item, index) => (
-      <li class="flex flex-col bg-paper-deep p-7 transition-colors duration-500 hover:bg-sage-light motion-reduce:transition-none">
+      <li class="flex flex-col rounded-(--tile-radius) bg-paper-deep p-7 transition-colors duration-500 hover:bg-sage-light motion-reduce:transition-none">
         <span class="font-heading text-5xl leading-none text-sage italic" aria-hidden="true">
           {String(index + 1).padStart(2, "0")}
         </span>

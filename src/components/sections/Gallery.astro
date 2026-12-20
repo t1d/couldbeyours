@@ -65,7 +65,7 @@ const large = await Promise.all(
           <li>
             <a
               href={photo.link ?? large[position].src}
-              class="tile block aspect-square overflow-hidden"
+              class="tile photo-tile block aspect-square"
               data-index={photo.link ? undefined : position}
               target={photo.link ? "_blank" : undefined}
               rel={photo.link ? "noopener" : undefined}
@@ -110,7 +110,7 @@ const large = await Promise.all(
               {photo}
               widths={[800, 1200, 1600, 2000]}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              class="h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full object-contain"
+              class="h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full rounded-(--tile-radius) object-contain"
             />
             {photo.caption && (
               <figcaption class="mt-4 text-center text-sm text-ink-muted">
@@ -140,28 +140,11 @@ const large = await Promise.all(
 </section>
 
 <style>
-  /* Rounded tiles with a soft, layered shadow, as on fairsite.ch. The corners are deliberately
-     rounder than the rest of the site (--radius): photos read as objects laid on the table. */
+  /* The tiles themselves are .photo-tile (global.css); here they also lift on hover. */
   .tile {
-    position: relative;
-    border-radius: 1.125rem;
-    background: var(--sage-light);
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent),
-      0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
-      0 10px 18px -10px color-mix(in oklab, var(--ink) 12%, transparent),
-      0 34px 60px -30px color-mix(in oklab, var(--ink) 22%, transparent);
-    /* Keeps the rounded corners clipping the photo while it zooms (Safari). */
-    isolation: isolate;
     transition:
       translate 0.6s var(--ease-out),
       box-shadow 0.6s var(--ease-out);
-  }
-
-  @media (min-width: 40rem) {
-    .tile {
-      border-radius: 1.75rem;
-    }
   }
 
   .tile :global(img) {
