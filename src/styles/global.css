@@ -61,7 +61,27 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Type scale: Tailwind's text sizes, all multiplied by one factor (--type-scale, set below), so
+   every size grows together and the steps between them stay the same. Raise or lower the factor
+   to resize all text at once; spacing and layout are not affected. */
+@theme {
+  --text-xs: calc(0.75rem * var(--type-scale));
+  --text-sm: calc(0.875rem * var(--type-scale));
+  --text-base: calc(1rem * var(--type-scale));
+  --text-lg: calc(1.125rem * var(--type-scale));
+  --text-xl: calc(1.25rem * var(--type-scale));
+  --text-2xl: calc(1.5rem * var(--type-scale));
+  --text-3xl: calc(1.875rem * var(--type-scale));
+  --text-4xl: calc(2.25rem * var(--type-scale));
+  --text-5xl: calc(3rem * var(--type-scale));
+  --text-6xl: calc(3.75rem * var(--type-scale));
+  --text-7xl: calc(4.5rem * var(--type-scale));
+}
+
 :root {
+  /* Text sizes: 17px body text on a phone, 18px from "md" up (see @theme above). */
+  --type-scale: 1.0625;
+
   /* Brand palette, taken from the flyer: white paper, a cool grey-sage and near-black. Change
      colours here; components only use these tokens and the semantic tokens below. Contrast
      ratios are WCAG 2 values against --paper, then --paper-deep and --sage-light. */
@@ -158,6 +178,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: var(--text-base);
   }
   html {
     @apply font-sans;
@@ -209,6 +230,12 @@
   }
 }
 
+@media (min-width: 48rem) {
+  :root {
+    --type-scale: 1.125;
+  }
+}
+
 /* In the components layer, so a Tailwind utility on the element still wins (e.g. "hidden"). */
 @layer components {
   .wrap {
@@ -242,7 +269,7 @@
   /* Small labels in the typewriter face: channel names and the appointments card. */
   .label {
     font-family: var(--font-logo);
-    font-size: 0.8125rem;
+    font-size: calc(0.8125rem * var(--type-scale));
     font-weight: 700;
     line-height: 1.2;
     text-transform: lowercase;
@@ -268,7 +295,7 @@
       var(--sage-deep);
     padding: 0 1.5rem;
     color: var(--paper);
-    font-size: 0.75rem;
+    font-size: calc(0.75rem * var(--type-scale));
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -306,7 +333,7 @@
   .btn-sm {
     min-height: 2.5rem;
     padding: 0 1.125rem;
-    font-size: 0.6875rem;
+    font-size: calc(0.6875rem * var(--type-scale));
   }
 
   .on-ink .btn {
