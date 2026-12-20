@@ -178,11 +178,9 @@ export const quotes = {
 export const instagram = {
   handle: "_.couldbeyours._",
   url: "https://www.instagram.com/_.couldbeyours._/",
-  // How many of the newest posts the gallery shows once the account is connected (see README).
-  feedLimit: 9,
 }
 
-/** A photo of the gallery wall: one of the images below, or a post from Instagram. */
+/** A photo of the gallery: one of the images below, or a post from Instagram. */
 export type Photo = {
   /** An imported local image, or the address of a remote one (Instagram). */
   src: ImageMetadata | string
@@ -200,11 +198,12 @@ export const gallery = {
   intro:
     "Einblicke in meine Arbeit: Stoffe, Details und fertige Stücke. Mehr aus dem Atelier-Alltag zeige ich auf Instagram.",
   instagramLabel: "Mehr auf Instagram",
-  // Next to the buttons under the photos: "drag" for mouse users, "swipe" on touchscreens.
-  hint: { drag: "Ziehen zum Blättern", swipe: "Wischen zum Blättern" },
+  // How many photos the grid shows: two side by side in three rows. Once Instagram is connected,
+  // these are its newest posts (see README).
+  count: 6,
   // Shown until the Instagram account is connected, and whenever Instagram cannot be reached.
   // TODO: replace the placeholder photos, describe each one (alt) and give it a short caption.
-  // Any number of images works; the photo wall repeats its pattern of sizes after three.
+  // The grid shows the first six; the tiles are square, so any photo is cropped to its middle.
   images: [
     {
       src: impression01,

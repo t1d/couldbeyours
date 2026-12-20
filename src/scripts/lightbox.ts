@@ -3,8 +3,8 @@
 
 import { prefersReducedMotion } from "@/scripts/reduced-motion"
 
-export function enhanceLightbox(wall: HTMLElement, dialog: HTMLDialogElement) {
-  const links = [...wall.querySelectorAll<HTMLAnchorElement>("[data-index]")]
+export function enhanceLightbox(grid: HTMLElement, dialog: HTMLDialogElement) {
+  const links = [...grid.querySelectorAll<HTMLAnchorElement>("[data-index]")]
   const slides = [...dialog.querySelectorAll<HTMLElement>("[data-slide]")]
   const stage = dialog.querySelector<HTMLElement>("[data-stage]")!
   const counter = dialog.querySelector<HTMLElement>("[data-counter]")!
@@ -63,13 +63,12 @@ export function enhanceLightbox(wall: HTMLElement, dialog: HTMLDialogElement) {
     }
   })
 
-  // Back on the wall, focus and show the photo that was open last.
+  // Back on the grid, focus and show the photo that was open last.
   dialog.addEventListener("close", () => {
     const link = links[current]
     link.focus({ preventScroll: true })
     link.scrollIntoView({
       block: "nearest",
-      inline: "nearest",
       behavior: prefersReducedMotion.matches ? "auto" : "smooth",
     })
   })
