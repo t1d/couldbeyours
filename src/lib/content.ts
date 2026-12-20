@@ -52,9 +52,8 @@ export const cta = { label: "Termin vereinbaren", href: `/#${anchors.contact}` }
 export const appointments = "Termine nach Vereinbarung"
 
 export const hero = {
-  // The atelier name (site.name) is the main heading and types itself in on load; the tagline sits
-  // right below it, as on the flyer, and the lead continues it ("Atelier …für handgefertigte
-  // Unikate").
+  // The main heading: the tagline set large, then the atelier name (site.name), which types itself
+  // in on load. The lead continues it ("Atelier could be yours …für handgefertigte Unikate").
   tagline: "Atelier",
   lead: "…für handgefertigte Unikate, Schnitt & Design, Accessoires, individuelle Änderungen und Reparaturen",
   cta,

@@ -12,13 +12,13 @@ import { hero } from "@/lib/content"
 >
   <div class="lg:col-span-6 lg:pb-10">
     <h1 id="hero-titel">
-      <!-- The name is as wide as its column allows: the heart and 14 letters come to about 9.5em,
-           so 10cqi keeps them on one line at every screen width. -->
+      <!-- "Atelier" comes first, then the name, as wide as its column allows: the heart and 14
+           letters come to about 9.5em, so 10cqi keeps them on one line at every screen width. -->
+      <span class="mb-3 block text-5xl leading-none font-light tracking-[0.12em] sm:text-6xl">
+        {hero.tagline}
+      </span>
       <span class="name block">
         <Wordmark />
-      </span>
-      <span class="mt-4 block text-3xl font-light tracking-[0.15em] sm:text-4xl">
-        {hero.tagline}
       </span>
     </h1>
     <p class="mt-8 max-w-md text-lg leading-relaxed text-ink-muted">{hero.lead}</p>
