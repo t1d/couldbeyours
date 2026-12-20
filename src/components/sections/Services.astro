@@ -14,10 +14,12 @@ const headingId = `${anchors.services}-titel`
       emphasis={services.emphasis}
       id={headingId}
     />
-    <p class="mt-6 max-w-md leading-relaxed text-ink-muted md:mt-0">{services.intro}</p>
+    <p class="mt-6 max-w-md leading-relaxed text-ink-muted md:mt-0" data-reveal data-delay="200">
+      {services.intro}
+    </p>
   </div>
 
-  <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+  <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5" data-stagger>
     {services.items.map((item, index) => (
       <li class="flex flex-col rounded-(--tile-radius) bg-paper-deep p-7 transition-colors duration-500 hover:bg-sage-light motion-reduce:transition-none">
         <span class="font-heading text-5xl leading-none text-sage italic" aria-hidden="true">

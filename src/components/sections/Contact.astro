@@ -26,9 +26,11 @@ const channels = [
       emphasis={contact.emphasis}
       id={headingId}
     />
-    <p class="mt-6 max-w-md leading-relaxed text-ink-muted">{contact.intro}</p>
+    <p class="mt-6 max-w-md leading-relaxed text-ink-muted" data-reveal data-delay="200">
+      {contact.intro}
+    </p>
 
-    <ul class="mt-10 border-t border-ink">
+    <ul class="mt-10 border-t border-ink" data-stagger>
       {channels.map(({ Icon, ...channel }) => (
         <li class="border-b">
           <a
@@ -55,7 +57,11 @@ const channels = [
 
   <!-- The card is sewn on like a label: a dashed seam runs just inside its edge, its corners
        following the card's rounded ones. -->
-  <div class="mt-16 rounded-(--tile-radius) bg-sage-light p-3 lg:col-span-5 lg:mt-0 lg:self-start">
+  <div
+    class="mt-16 rounded-(--tile-radius) bg-sage-light p-3 lg:col-span-5 lg:mt-0 lg:self-start"
+    data-reveal
+    data-delay="250"
+  >
     <div class="space-y-10 rounded-[calc(var(--tile-radius)-0.75rem)] border-[1.5px] border-dashed border-sage-deep/50 p-7 sm:p-9">
       <div>
         <p class="label flex items-center gap-2.5">
